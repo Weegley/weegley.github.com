@@ -1,2 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://weegley.github.io/</loc></url><url><loc>https://weegley.github.io/ru/</loc></url></urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://weegley.github.io/sitemap-main.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://weegley.github.io/Drop-Resize/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://weegley.github.io/Diskprep/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://weegley.github.io/NanoBin/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>

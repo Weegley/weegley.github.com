@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://weegley.github.io/sitemap.xml
-Sitemap: https://weegley.github.io/Drop-Resize/sitemap.xml
-Sitemap: https://weegley.github.io/Diskprep/sitemap.xml
-Sitemap: https://weegley.github.io/NanoBin/sitemap.xml
