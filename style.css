@@ -106,3 +106,7 @@ details p { padding-bottom: 20px; font-size: .94rem; }
 .catalog-about { padding-block:40px; border-top:1px solid var(--line); }
 @media(max-width:1000px){ .catalog-grid{grid-template-columns:1fr;max-width:720px;margin-inline:auto;} .project-preview{height:260px;} }
 @media(max-width:640px){ .catalog-intro{padding-block:36px 24px;} .project-card{padding:18px;} .project-preview{height:220px;} }
+@media (min-width:1001px) {
+  .project-card:last-child:nth-child(odd) { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; column-gap:48px; }
+  .project-card:last-child:nth-child(odd) .project-preview { grid-column:2; grid-row:1/7; height:auto; margin:0; padding:20px; }
+}
