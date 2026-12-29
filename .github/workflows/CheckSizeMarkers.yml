@@ -1,4 +1,4 @@
-name: Check TinyHotspot size markers
+name: Check TinyHotspot size markers and publish Pages
 
 on:
   push:
@@ -10,11 +10,40 @@ on:
       - '.github/workflows/TinyHotspotSize.yml'
   workflow_dispatch:
 
+# A newer publication must never be overtaken by an older, slower check.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
 jobs:
   check:
-    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@2b1d9d8790de3672818ad4b6cd4bfa746898665e
+    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@a22b4d670fa35425ea77ed049a580f8033c7ea72
     with:
       check_only: true
+
+  package:
+    needs: check
+    permissions:
+      contents: write
+    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@a22b4d670fa35425ea77ed049a580f8033c7ea72
+    with:
+      check_only: ${{ github.ref != 'refs/heads/main' }}
+      package_pages: true
+
+  deploy:
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

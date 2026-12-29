@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 concurrency:
   group: tinyhotspot-size
@@ -15,4 +15,4 @@ concurrency:
 
 jobs:
   sync:
-    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@2b1d9d8790de3672818ad4b6cd4bfa746898665e
+    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@a22b4d670fa35425ea77ed049a580f8033c7ea72
