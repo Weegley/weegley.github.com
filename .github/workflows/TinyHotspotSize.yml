@@ -15,4 +15,4 @@ concurrency:
 
 jobs:
   sync:
-    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@44cb91ebdfbfe6701c593d894b8424a8d525d78b
+    uses: Weegley/TinyHotspot/.github/workflows/SyncListings.yml@3dfc007e9be772873b2ed40a4f86b5b69d7f4ed4
